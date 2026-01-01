@@ -21,17 +21,18 @@ package domain.configuration;
 /**
  * Immutable configuration record for widget display settings.
  *
- * @param size the widget size (Small, Medium, Large, XXL, Full Screen)
- * @param layout the widget layout (Horizontal, Square)
- * @param theme the UI theme (Dark, Light)
- * @param showLive whether to show live data tile
- * @param showStatus whether to show status tile
- * @param showFluid whether to show fluid percentage tile
+ * @param size            the widget size (Small, Medium, Large, XXL, Full
+ *                        Screen)
+ * @param layout          the widget layout (Horizontal, Square)
+ * @param theme           the UI theme (Dark, Light)
+ * @param showLive        whether to show live data tile
+ * @param showStatus      whether to show status tile
+ * @param showFluid       whether to show fluid percentage tile
  * @param updateStatusSec status tile update interval in seconds
- * @param updateFluidSec fluid tile update interval in seconds
+ * @param updateFluidSec  fluid tile update interval in seconds
  * @param updateActiveSec active tile update interval in seconds
- * @param updateTopXSec Top X tile update interval in seconds
- * @param topX how many domains to display in the Top X Blocked tile
+ * @param updateTopXSec   Top X tile update interval in seconds
+ * @param topX            how many domains to display in the Top X Blocked tile
  */
 public record WidgetConfig(
         String size,
@@ -44,19 +45,18 @@ public record WidgetConfig(
         int updateFluidSec,
         int updateActiveSec,
         int updateTopXSec,
-        int topX
-) {
-    
+        int topX) {
+
     // Default values aligned with legacy scheduler behaviour
     public static final String DEFAULT_SIZE = "Medium";
     public static final String DEFAULT_LAYOUT = "Square";
     public static final String DEFAULT_THEME = "Dark";
     public static final int DEFAULT_TOPX_COUNT = 5;
-    public static final int DEFAULT_STATUS_UPDATE_SEC = 5;
-    public static final int DEFAULT_FLUID_UPDATE_SEC = 15;
-    public static final int DEFAULT_ACTIVE_UPDATE_SEC = 60;
+    public static final int DEFAULT_LISTS_UPDATE_SEC = 5;
+    public static final int DEFAULT_FLUID_UPDATE_SEC = 5;
+    public static final int DEFAULT_ACTIVE_UPDATE_SEC = 5;
     public static final int DEFAULT_TOPX_UPDATE_SEC = 5;
-    
+
     /**
      * Compact constructor with validation and defaults.
      */
@@ -71,7 +71,7 @@ public record WidgetConfig(
             theme = DEFAULT_THEME;
         }
         if (updateStatusSec <= 0) {
-            updateStatusSec = DEFAULT_STATUS_UPDATE_SEC;
+            updateStatusSec = DEFAULT_LISTS_UPDATE_SEC;
         }
         if (updateFluidSec <= 0) {
             updateFluidSec = DEFAULT_FLUID_UPDATE_SEC;
@@ -86,68 +86,70 @@ public record WidgetConfig(
             topX = DEFAULT_TOPX_COUNT;
         }
     }
-    
+
     /**
      * Creates a WidgetConfig with default values for display options and intervals.
      */
     public WidgetConfig(String size, String layout) {
         this(size, layout, DEFAULT_THEME, true, true, true,
-             DEFAULT_STATUS_UPDATE_SEC, DEFAULT_FLUID_UPDATE_SEC, DEFAULT_ACTIVE_UPDATE_SEC, DEFAULT_TOPX_UPDATE_SEC, DEFAULT_TOPX_COUNT);
+                DEFAULT_LISTS_UPDATE_SEC, DEFAULT_FLUID_UPDATE_SEC, DEFAULT_ACTIVE_UPDATE_SEC, DEFAULT_TOPX_UPDATE_SEC,
+                DEFAULT_TOPX_COUNT);
     }
-    
+
     /**
      * Creates a WidgetConfig with size, layout, and theme.
      */
     public WidgetConfig(String size, String layout, String theme) {
         this(size, layout, theme, true, true, true,
-             DEFAULT_STATUS_UPDATE_SEC, DEFAULT_FLUID_UPDATE_SEC, DEFAULT_ACTIVE_UPDATE_SEC, DEFAULT_TOPX_UPDATE_SEC, DEFAULT_TOPX_COUNT);
+                DEFAULT_LISTS_UPDATE_SEC, DEFAULT_FLUID_UPDATE_SEC, DEFAULT_ACTIVE_UPDATE_SEC, DEFAULT_TOPX_UPDATE_SEC,
+                DEFAULT_TOPX_COUNT);
     }
-    
+
     /**
      * Creates a default WidgetConfig.
      */
     public static WidgetConfig defaultConfig() {
         return new WidgetConfig(DEFAULT_SIZE, DEFAULT_LAYOUT, DEFAULT_THEME);
     }
-    
+
     // Legacy getter methods for backward compatibility
-    
+
     public String getSize() {
         return size;
     }
-    
+
     public String getLayout() {
         return layout;
     }
-    
+
     public String getTheme() {
         return theme;
     }
-    
+
     public boolean isShow_live() {
         return showLive;
     }
-    
+
     public boolean isShow_status() {
         return showStatus;
     }
-    
+
     public boolean isShow_fluid() {
         return showFluid;
     }
-    
+
     public int getUpdate_status_sec() {
         return updateStatusSec;
     }
-    
+
     public int getUpdate_fluid_sec() {
         return updateFluidSec;
     }
-    
+
     public int getUpdate_active_sec() {
         return updateActiveSec;
     }
-    
+
     public int getUpdate_topx_sec() {
         return updateTopXSec;
     }

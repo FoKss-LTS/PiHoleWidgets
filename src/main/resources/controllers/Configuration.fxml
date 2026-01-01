@@ -33,7 +33,9 @@
   ~
   -->
 
-<VBox fx:id="configRootPane" minHeight="350.0" minWidth="550.0" prefHeight="550.0" prefWidth="850.0" spacing="10" styleClass="config-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:id="configRootPane" minHeight="350.0" minWidth="550.0" prefHeight="550.0" prefWidth="850.0" spacing="10" styleClass="config-root"
+   xmlns="http://javafx.com/javafx/25"
+   xmlns:fx="http://javafx.com/fxml/1">
    <padding>
       <Insets bottom="10" left="10" right="10" top="10" />
    </padding>
@@ -185,12 +187,12 @@
                            </font>
                         </Label>
                         <ComboBox fx:id="ComboBoxTheme" layoutX="93.0" layoutY="113.0" prefWidth="150.0" />
-                        <Label layoutX="296.0" layoutY="29.0" text="Status update (s):">
+                        <Label layoutX="296.0" layoutY="29.0" text="Lists update (s):">
                            <font>
                               <Font size="12.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="tfUpdateStatus" layoutX="430.0" layoutY="24.0" prefWidth="70.0" promptText="5" />
+                        <TextField fx:id="tfUpdateLists" layoutX="430.0" layoutY="24.0" prefWidth="70.0" promptText="5" />
                         <Label layoutX="296.0" layoutY="73.0" text="Fluid update (s):">
                            <font>
                               <Font size="12.0" />

@@ -12,12 +12,11 @@ class WidgetConfigTest {
     @Test
     void testDefaultConstructor() {
         var config = new WidgetConfig(
-            "Large", "Horizontal", "Light",
-            true, false, true,
-            10, 20, 30, 40,
-            3
-        );
-        
+                "Large", "Horizontal", "Light",
+                true, false, true,
+                10, 20, 30, 40,
+                3);
+
         assertEquals("Large", config.size());
         assertEquals("Horizontal", config.layout());
         assertEquals("Light", config.theme());
@@ -34,14 +33,14 @@ class WidgetConfigTest {
     @Test
     void testConstructorWithSizeAndLayout() {
         var config = new WidgetConfig("Small", "Square");
-        
+
         assertEquals("Small", config.size());
         assertEquals("Square", config.layout());
         assertEquals(WidgetConfig.DEFAULT_THEME, config.theme());
         assertTrue(config.showLive());
         assertTrue(config.showStatus());
         assertTrue(config.showFluid());
-        assertEquals(WidgetConfig.DEFAULT_STATUS_UPDATE_SEC, config.updateStatusSec());
+        assertEquals(WidgetConfig.DEFAULT_LISTS_UPDATE_SEC, config.updateStatusSec());
         assertEquals(WidgetConfig.DEFAULT_FLUID_UPDATE_SEC, config.updateFluidSec());
         assertEquals(WidgetConfig.DEFAULT_ACTIVE_UPDATE_SEC, config.updateActiveSec());
         assertEquals(WidgetConfig.DEFAULT_TOPX_UPDATE_SEC, config.updateTopXSec());
@@ -51,7 +50,7 @@ class WidgetConfigTest {
     @Test
     void testConstructorWithSizeLayoutAndTheme() {
         var config = new WidgetConfig("Medium", "Horizontal", "Dark");
-        
+
         assertEquals("Medium", config.size());
         assertEquals("Horizontal", config.layout());
         assertEquals("Dark", config.theme());
@@ -63,7 +62,7 @@ class WidgetConfigTest {
     @Test
     void testDefaultConfig() {
         var config = WidgetConfig.defaultConfig();
-        
+
         assertEquals(WidgetConfig.DEFAULT_SIZE, config.size());
         assertEquals(WidgetConfig.DEFAULT_LAYOUT, config.layout());
         assertEquals(WidgetConfig.DEFAULT_THEME, config.theme());
@@ -111,14 +110,14 @@ class WidgetConfigTest {
     @Test
     void testInvalidUpdateIntervalsDefaultToDefaults() {
         var config1 = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 0, 15, 60, 5, 2);
-        assertEquals(WidgetConfig.DEFAULT_STATUS_UPDATE_SEC, config1.updateStatusSec());
-        
+        assertEquals(WidgetConfig.DEFAULT_LISTS_UPDATE_SEC, config1.updateStatusSec());
+
         var config2 = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 5, -1, 60, 5, 2);
         assertEquals(WidgetConfig.DEFAULT_FLUID_UPDATE_SEC, config2.updateFluidSec());
-        
+
         var config3 = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 5, 15, 0, 5, 2);
         assertEquals(WidgetConfig.DEFAULT_ACTIVE_UPDATE_SEC, config3.updateActiveSec());
-        
+
         var config4 = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 5, 15, 60, -5, 2);
         assertEquals(WidgetConfig.DEFAULT_TOPX_UPDATE_SEC, config4.updateTopXSec());
     }
@@ -126,7 +125,7 @@ class WidgetConfigTest {
     @Test
     void testValidUpdateIntervals() {
         var config = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 1, 2, 3, 4, 2);
-        
+
         assertEquals(1, config.updateStatusSec());
         assertEquals(2, config.updateFluidSec());
         assertEquals(3, config.updateActiveSec());
@@ -136,7 +135,7 @@ class WidgetConfigTest {
     @Test
     void testLegacyGetters() {
         var config = new WidgetConfig("Large", "Horizontal", "Light", true, false, true, 10, 20, 30, 40, 3);
-        
+
         assertEquals("Large", config.getSize());
         assertEquals("Horizontal", config.getLayout());
         assertEquals("Light", config.getTheme());
@@ -155,7 +154,7 @@ class WidgetConfigTest {
         var config1 = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 5, 15, 60, 5, 2);
         var config2 = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 5, 15, 60, 5, 2);
         var config3 = new WidgetConfig("Large", "Square", "Dark", true, true, true, 5, 15, 60, 5, 2);
-        
+
         assertEquals(config1, config2);
         assertNotEquals(config1, config3);
         assertEquals(config1.hashCode(), config2.hashCode());
@@ -165,10 +164,9 @@ class WidgetConfigTest {
     void testToString() {
         var config = new WidgetConfig("Medium", "Square", "Dark", true, true, true, 5, 15, 60, 5, 2);
         var toString = config.toString();
-        
+
         assertNotNull(toString);
         assertTrue(toString.contains("Medium"));
         assertTrue(toString.contains("Square"));
     }
 }
-

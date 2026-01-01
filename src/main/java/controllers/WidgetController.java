@@ -98,7 +98,7 @@ public class WidgetController implements Initializable {
     private static final DateTimeFormatter STATS_TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     // Scheduler defaults in seconds (aligned with legacy behaviour)
-    private static final long DEFAULT_STATUS_REFRESH_INTERVAL = WidgetConfig.DEFAULT_STATUS_UPDATE_SEC;
+    private static final long DEFAULT_STATUS_REFRESH_INTERVAL = WidgetConfig.DEFAULT_LISTS_UPDATE_SEC;
     private static final long DEFAULT_FLUID_REFRESH_INTERVAL = WidgetConfig.DEFAULT_FLUID_UPDATE_SEC;
     private static final long DEFAULT_ACTIVE_REFRESH_INTERVAL = WidgetConfig.DEFAULT_ACTIVE_UPDATE_SEC;
     private static final long DEFAULT_TOPX_REFRESH_INTERVAL = WidgetConfig.DEFAULT_TOPX_UPDATE_SEC;

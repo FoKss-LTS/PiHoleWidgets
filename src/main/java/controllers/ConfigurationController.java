@@ -64,7 +64,7 @@ public class ConfigurationController implements Initializable {
     private static final String DEFAULT_LAYOUT = WidgetConfig.DEFAULT_LAYOUT;
     private static final String DEFAULT_THEME = WidgetConfig.DEFAULT_THEME;
     private static final int DEFAULT_PORT = DnsBlockerConfig.DEFAULT_PORT;
-    private static final int DEFAULT_UPDATE_STATUS_SEC = WidgetConfig.DEFAULT_STATUS_UPDATE_SEC;
+    private static final int DEFAULT_UPDATE_STATUS_SEC = WidgetConfig.DEFAULT_LISTS_UPDATE_SEC;
     private static final int DEFAULT_UPDATE_FLUID_SEC = WidgetConfig.DEFAULT_FLUID_UPDATE_SEC;
     private static final int DEFAULT_UPDATE_ACTIVE_SEC = WidgetConfig.DEFAULT_ACTIVE_UPDATE_SEC;
     private static final int DEFAULT_UPDATE_TOPX_SEC = WidgetConfig.DEFAULT_TOPX_UPDATE_SEC;
@@ -105,7 +105,7 @@ public class ConfigurationController implements Initializable {
     @FXML
     private TextField tfUsername1;
     @FXML
-    private TextField tfUpdateStatus;
+    private TextField tfUpdateLists;
     @FXML
     private TextField tfUpdateFluid;
     @FXML
@@ -199,7 +199,8 @@ public class ConfigurationController implements Initializable {
         this(configDNS1, null, widgetConfig, null);
     }
 
-    public ConfigurationController(DnsBlockerConfig configDNS1, DnsBlockerConfig configDNS2, WidgetConfig widgetConfig, AppActions appActions) {
+    public ConfigurationController(DnsBlockerConfig configDNS1, DnsBlockerConfig configDNS2, WidgetConfig widgetConfig,
+            AppActions appActions) {
         log("ConfigurationController created");
         this.configDNS1 = configDNS1;
         this.configDNS2 = configDNS2;
@@ -394,6 +395,7 @@ public class ConfigurationController implements Initializable {
     /**
      * Updates the visibility of the username field based on the selected platform.
      * AdGuard Home requires a username for Basic Auth, Pi-hole does not.
+     * 
      * @param dnsNumber 1 for DNS1, 2 for DNS2
      */
     private void updateUsernameFieldVisibility(int dnsNumber) {
@@ -506,7 +508,7 @@ public class ConfigurationController implements Initializable {
         String size = getSelectedOrDefault(comboBoxSize, DEFAULT_SIZE);
         String layout = getSelectedOrDefault(comboBoxLayout, DEFAULT_LAYOUT);
         String theme = getSelectedOrDefault(comboBoxTheme, DEFAULT_THEME);
-        int updateStatusSec = parseInterval(tfUpdateStatus, DEFAULT_UPDATE_STATUS_SEC);
+        int updateStatusSec = parseInterval(tfUpdateLists, DEFAULT_UPDATE_STATUS_SEC);
         int updateFluidSec = parseInterval(tfUpdateFluid, DEFAULT_UPDATE_FLUID_SEC);
         int updateActiveSec = parseInterval(tfUpdateActive, DEFAULT_UPDATE_ACTIVE_SEC);
         int updateTopXSec = parseInterval(tfUpdateTopX, DEFAULT_UPDATE_TOPX_SEC);
@@ -603,13 +605,13 @@ public class ConfigurationController implements Initializable {
             setComboBoxValue(comboBoxSize, widgetConfig.getSize(), DEFAULT_SIZE);
             setComboBoxValue(comboBoxLayout, widgetConfig.getLayout(), DEFAULT_LAYOUT);
             setComboBoxValue(comboBoxTheme, widgetConfig.getTheme(), DEFAULT_THEME);
-            setTextFieldValue(tfUpdateStatus, String.valueOf(widgetConfig.getUpdate_status_sec()));
+            setTextFieldValue(tfUpdateLists, String.valueOf(widgetConfig.getUpdate_status_sec()));
             setTextFieldValue(tfUpdateFluid, String.valueOf(widgetConfig.getUpdate_fluid_sec()));
             setTextFieldValue(tfUpdateActive, String.valueOf(widgetConfig.getUpdate_active_sec()));
             setTextFieldValue(tfUpdateTopX, String.valueOf(widgetConfig.getUpdate_topx_sec()));
             setTextFieldValue(tfTopXCount, String.valueOf(widgetConfig.topX()));
         } else {
-            setTextFieldValue(tfUpdateStatus, String.valueOf(DEFAULT_UPDATE_STATUS_SEC));
+            setTextFieldValue(tfUpdateLists, String.valueOf(DEFAULT_UPDATE_STATUS_SEC));
             setTextFieldValue(tfUpdateFluid, String.valueOf(DEFAULT_UPDATE_FLUID_SEC));
             setTextFieldValue(tfUpdateActive, String.valueOf(DEFAULT_UPDATE_ACTIVE_SEC));
             setTextFieldValue(tfUpdateTopX, String.valueOf(DEFAULT_UPDATE_TOPX_SEC));
@@ -733,14 +735,16 @@ public class ConfigurationController implements Initializable {
         if (looksLikeUrl) {
             URI uri;
             try {
-                // If scheme is missing but it contains path-like chars, add a dummy scheme for parsing.
+                // If scheme is missing but it contains path-like chars, add a dummy scheme for
+                // parsing.
                 if (!text.contains("://")) {
                     uri = URI.create("http://" + text);
                 } else {
                     uri = URI.create(text);
                 }
             } catch (Exception e) {
-                return new ParsedHostInput(false, "", null, null, "Host must be a hostname/IP (optionally with :port).");
+                return new ParsedHostInput(false, "", null, null,
+                        "Host must be a hostname/IP (optionally with :port).");
             }
 
             String scheme = uri.getScheme();
@@ -759,7 +763,8 @@ public class ConfigurationController implements Initializable {
             }
 
             if (host == null || host.isBlank()) {
-                return new ParsedHostInput(false, "", null, null, "Host must be a hostname/IP (optionally with :port).");
+                return new ParsedHostInput(false, "", null, null,
+                        "Host must be a hostname/IP (optionally with :port).");
             }
 
             String path = uri.getPath();
@@ -772,9 +777,10 @@ public class ConfigurationController implements Initializable {
                         "Please enter only a hostname/IP (no query or fragment).");
             }
 
-            String normalizedScheme = (scheme != null && (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https")))
-                    ? scheme.toLowerCase()
-                    : null;
+            String normalizedScheme = (scheme != null
+                    && (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https")))
+                            ? scheme.toLowerCase()
+                            : null;
             Integer parsedPort = (port > 0 && port <= 65535) ? port : null;
 
             return new ParsedHostInput(true, host, parsedPort, normalizedScheme, "");
@@ -811,7 +817,8 @@ public class ConfigurationController implements Initializable {
             return new ParsedHostInput(false, "", null, null, "Invalid host format.");
         }
 
-        // Unbracketed: try "host:port" using last colon (avoid breaking IPv6 which has many colons).
+        // Unbracketed: try "host:port" using last colon (avoid breaking IPv6 which has
+        // many colons).
         int firstColon = s.indexOf(':');
         int lastColon = s.lastIndexOf(':');
         if (firstColon != -1 && firstColon == lastColon) {

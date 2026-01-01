@@ -181,7 +181,7 @@ public class ConfigurationService {
         String layout = getTextOrDefault(node, KEY_LAYOUT, WidgetConfig.DEFAULT_LAYOUT);
         String theme = getTextOrDefault(node, KEY_THEME, WidgetConfig.DEFAULT_THEME);
         int topX = getIntOrDefault(node, KEY_TOPX, WidgetConfig.DEFAULT_TOPX_COUNT);
-        int updateStatus = getIntOrDefault(node, KEY_UPDATE_STATUS, WidgetConfig.DEFAULT_STATUS_UPDATE_SEC);
+        int updateStatus = getIntOrDefault(node, KEY_UPDATE_STATUS, WidgetConfig.DEFAULT_LISTS_UPDATE_SEC);
         int updateFluid = getIntOrDefault(node, KEY_UPDATE_FLUID, WidgetConfig.DEFAULT_FLUID_UPDATE_SEC);
         int updateActive = getIntOrDefault(node, KEY_UPDATE_ACTIVE, WidgetConfig.DEFAULT_ACTIVE_UPDATE_SEC);
         int updateTopX = getIntOrDefault(node, KEY_UPDATE_TOPX, WidgetConfig.DEFAULT_TOPX_UPDATE_SEC);
@@ -227,7 +227,7 @@ public class ConfigurationService {
                 WidgetConfig.DEFAULT_SIZE, WidgetConfig.DEFAULT_LAYOUT, WidgetConfig.DEFAULT_THEME,
                 true, true, true,
                 WidgetConfig.DEFAULT_TOPX_COUNT,
-                WidgetConfig.DEFAULT_STATUS_UPDATE_SEC,
+                WidgetConfig.DEFAULT_LISTS_UPDATE_SEC,
                 WidgetConfig.DEFAULT_FLUID_UPDATE_SEC,
                 WidgetConfig.DEFAULT_ACTIVE_UPDATE_SEC,
                 WidgetConfig.DEFAULT_TOPX_UPDATE_SEC);
