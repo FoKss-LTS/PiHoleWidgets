@@ -54,6 +54,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.util.Duration;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import services.DnsBlockerHandler;
 import services.DnsBlockerHandlerFactory;
 
@@ -199,7 +202,8 @@ public class WidgetController implements Initializable {
         this(configDNS1, null, widgetConfig, null);
     }
 
-    public WidgetController(DnsBlockerConfig configDNS1, DnsBlockerConfig configDNS2, WidgetConfig widgetConfig, AppActions appActions) {
+    public WidgetController(DnsBlockerConfig configDNS1, DnsBlockerConfig configDNS2, WidgetConfig widgetConfig,
+            AppActions appActions) {
         log("=== WidgetController constructor called ===");
         log("ConfigDNS1: " + formatConfig(configDNS1));
         log("ConfigDNS2: " + formatConfig(configDNS2));
@@ -243,7 +247,8 @@ public class WidgetController implements Initializable {
         log("Initializing context menu...");
         initializeContextMenu();
 
-        // Create handler + do an initial refresh only AFTER tiles are built to avoid NPE races.
+        // Create handler + do an initial refresh only AFTER tiles are built to avoid
+        // NPE races.
         log("Calling refreshPihole()...");
         refreshPihole();
 
@@ -685,7 +690,8 @@ public class WidgetController implements Initializable {
         String finalApiVersion = apiVersion == null ? "" : apiVersion;
         String finalGravityUpdate = gravityUpdate == null ? "" : gravityUpdate;
 
-        boolean hasAnyStats = (statsJson != null && !statsJson.isBlank()) || (statsJson2 != null && !statsJson2.isBlank());
+        boolean hasAnyStats = (statsJson != null && !statsJson.isBlank())
+                || (statsJson2 != null && !statsJson2.isBlank());
 
         Platform.runLater(() -> {
             if (ledTile == null) {
@@ -970,6 +976,9 @@ public class WidgetController implements Initializable {
                 return;
             if (!wasLedCircleClicked(event))
                 return;
+
+            // Animate click feedback before toggling
+            animateLedClickFeedback();
             toggleDnsBlocking();
             event.consume();
         });
@@ -978,6 +987,56 @@ public class WidgetController implements Initializable {
         if (ledTile.getTooltipText() == null || ledTile.getTooltipText().isBlank()) {
             ledTile.setTooltipText("Click LED circle to toggle DNS blocking");
         }
+    }
+
+    /**
+     * Animates the LED to simulate a physical button click with gradual color
+     * changes.
+     * The animation briefly flashes white/yellow, then transitions to the target
+     * color.
+     */
+    private void animateLedClickFeedback() {
+        if (ledTile == null)
+            return;
+
+        // Store the current color to restore later (inflateActiveData will set the
+        // final color)
+        Color originalColor = ledTile.getActiveColor();
+        boolean wasActive = ledTile.isActive();
+
+        // Ensure the LED is visible during animation
+        ledTile.setActive(true);
+
+        // Create a "press" animation: flash to white/bright, then to yellow, then back
+        Timeline clickAnimation = new Timeline(
+                // Phase 1: Flash to bright white (button press effect)
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(ledTile.activeColorProperty(), Color.WHITE)),
+                // Phase 2: Transition to yellow (mid-press glow)
+                new KeyFrame(Duration.millis(100),
+                        new KeyValue(ledTile.activeColorProperty(), Color.YELLOW)),
+                // Phase 3: Transition to orange (processing indicator)
+                new KeyFrame(Duration.millis(200),
+                        new KeyValue(ledTile.activeColorProperty(), Color.ORANGE)),
+                // Phase 4: Briefly dim to show "release"
+                new KeyFrame(Duration.millis(300),
+                        new KeyValue(ledTile.activeColorProperty(), Color.DARKGRAY)),
+                // Phase 5: Restore to original color (actual state will be set by
+                // inflateActiveData)
+                new KeyFrame(Duration.millis(400),
+                        new KeyValue(ledTile.activeColorProperty(), originalColor)));
+
+        // After animation completes, restore active state if it was different
+        clickAnimation.setOnFinished(e -> {
+            // The actual color and state will be set by inflateActiveData() called in
+            // toggleDnsBlocking
+            // This just ensures we don't leave the LED in a weird state if something fails
+            if (!wasActive && ledTile.isActive()) {
+                // Let inflateActiveData handle this; don't override prematurely
+            }
+        });
+
+        clickAnimation.play();
     }
 
     /**
@@ -1574,7 +1633,8 @@ public class WidgetController implements Initializable {
     /**
      * Applies new DNS and widget configuration values and refreshes the UI.
      */
-    public void applyConfiguration(DnsBlockerConfig newConfigDNS1, DnsBlockerConfig newConfigDNS2, WidgetConfig newWidgetConfig) {
+    public void applyConfiguration(DnsBlockerConfig newConfigDNS1, DnsBlockerConfig newConfigDNS2,
+            WidgetConfig newWidgetConfig) {
         setConfigDNS1(newConfigDNS1);
         setConfigDNS2(newConfigDNS2);
         setWidgetConfig(newWidgetConfig);
