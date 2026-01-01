@@ -609,7 +609,7 @@ public class WidgetController implements Initializable {
             statusTile.setLeftValue(combined.totalQueries());
             statusTile.setMiddleValue(combined.blockedQueries());
             statusTile.setRightValue(combined.acceptedQueries());
-            statusTile.setDescription(HelperService.getHumanReadablePriceFromNumber(combined.domainsBlocked()));
+            statusTile.setDescription(HelperService.getHumanReadableNumber(combined.domainsBlocked()));
             statusTile.setText(finalLastBlocked);
         });
     }
@@ -767,17 +767,15 @@ public class WidgetController implements Initializable {
             }
 
             HBox header = createTopXHeader();
-            HBox spacerRow = createSpacerRow();
 
             List<Node> rows = new ArrayList<>();
-            rows.add(header);
-            rows.add(spacerRow);
+            // rows.add(header);
 
             int rank = 1;
             for (TopDomain d : domains) {
                 String full = d.domain();
                 String truncated = truncateDomain(full);
-                String countText = HelperService.getHumanReadablePriceFromNumber(d.count());
+                String countText = HelperService.getHumanReadableNumber(d.count());
                 rows.add(createTopBlockedItem(rank, full, truncated, countText));
                 rank++;
             }
@@ -801,6 +799,7 @@ public class WidgetController implements Initializable {
         Label blocksLabel = new Label("Nbr Blocks");
         blocksLabel.setTextFill(textColor);
         blocksLabel.setAlignment(Pos.CENTER_RIGHT);
+        blocksLabel.setMinWidth(50);
         HBox.setHgrow(blocksLabel, Priority.NEVER);
 
         Region spacer = new Region();
@@ -847,6 +846,7 @@ public class WidgetController implements Initializable {
         Label valueLabel = new Label(blockCount);
         valueLabel.setTextFill(textColor);
         valueLabel.setAlignment(Pos.CENTER_RIGHT);
+        valueLabel.setMinWidth(50);
         HBox.setHgrow(valueLabel, Priority.NEVER);
 
         // Add tooltip with full domain name
@@ -1460,8 +1460,8 @@ public class WidgetController implements Initializable {
         dataTable.setFillWidth(true);
         // Pin header + items to the top of the tile.
         dataTable.setAlignment(Pos.TOP_LEFT);
-        dataTable.setSpacing(2);
-        dataTable.setPadding(new Insets(0, 6, 0, 6));
+        dataTable.setSpacing(0);
+        dataTable.setPadding(new Insets(5, 0, 5, 0));
         dataTable.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         log("initCustomTile() - DataTable VBox created");
 

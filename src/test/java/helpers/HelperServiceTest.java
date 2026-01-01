@@ -22,13 +22,13 @@ class HelperServiceTest {
         String home = tempDir.toString();
         String folderName = "TestFolder";
         String fileName = "test.txt";
-        
+
         File result = HelperService.createFile(home, fileName, folderName);
-        
+
         assertNotNull(result);
         assertTrue(result.exists());
         assertTrue(result.isFile());
-        
+
         Path folderPath = tempDir.resolve(folderName);
         assertTrue(Files.exists(folderPath));
     }
@@ -38,11 +38,11 @@ class HelperServiceTest {
         String home = tempDir.toString();
         String folderName = "TestFolder";
         String fileName = "test.txt";
-        
+
         // Create file first time
         File first = HelperService.createFile(home, fileName, folderName);
         assertNotNull(first);
-        
+
         // Create file second time (should return existing)
         File second = HelperService.createFile(home, fileName, folderName);
         assertNotNull(second);
@@ -52,9 +52,9 @@ class HelperServiceTest {
     @Test
     void testCreateFolderCreatesDirectory() {
         String folderPath = tempDir.resolve("NewFolder").toString();
-        
+
         boolean result = HelperService.createFolder(folderPath);
-        
+
         assertTrue(result);
         assertTrue(Files.exists(Path.of(folderPath)));
     }
@@ -62,27 +62,27 @@ class HelperServiceTest {
     @Test
     void testCreateFolderReturnsTrueIfExists() {
         String folderPath = tempDir.toString();
-        
+
         // Directory already exists (tempDir)
         boolean result = HelperService.createFolder(folderPath);
-        
+
         assertTrue(result);
     }
 
     @Test
-    void testGetHumanReadablePriceFromNumber() {
-        assertEquals("0", HelperService.getHumanReadablePriceFromNumber(0));
-        assertEquals("1", HelperService.getHumanReadablePriceFromNumber(1));
-        assertEquals("1,234", HelperService.getHumanReadablePriceFromNumber(1234));
-        assertEquals("1,234,567", HelperService.getHumanReadablePriceFromNumber(1234567));
-        assertEquals("999,999,999", HelperService.getHumanReadablePriceFromNumber(999999999));
+    void testgetHumanReadableNumber() {
+        assertEquals("0", HelperService.getHumanReadableNumber(0));
+        assertEquals("1", HelperService.getHumanReadableNumber(1));
+        assertEquals("1,234", HelperService.getHumanReadableNumber(1234));
+        assertEquals("1,234,567", HelperService.getHumanReadableNumber(1234567));
+        assertEquals("999,999,999", HelperService.getHumanReadableNumber(999999999));
     }
 
     @Test
-    void testGetHumanReadablePriceFromNumberWithLargeNumbers() {
+    void testgetHumanReadableNumberWithLargeNumbers() {
         long largeNumber = 1234567890123L;
-        String result = HelperService.getHumanReadablePriceFromNumber(largeNumber);
-        
+        String result = HelperService.getHumanReadableNumber(largeNumber);
+
         assertNotNull(result);
         assertFalse(result.isEmpty());
         // Format depends on locale, but should contain digits
@@ -155,4 +155,3 @@ class HelperServiceTest {
         assertEquals("", HelperService.convertJsonToLong(""));
     }
 }
-

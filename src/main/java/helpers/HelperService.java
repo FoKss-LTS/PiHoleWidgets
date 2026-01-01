@@ -118,7 +118,7 @@ public final class HelperService {
      * @param number the number to format
      * @return the formatted string
      */
-    public static String getHumanReadablePriceFromNumber(long number) {
+    public static String getHumanReadableNumber(long number) {
         return NUMBER_FORMAT.get().format(number);
     }
 
