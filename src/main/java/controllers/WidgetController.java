@@ -685,10 +685,63 @@ public class WidgetController implements Initializable {
         this.blockingState = state;
 
         String apiVersion = (handler != null) ? handler.getVersion() : "";
+        String apiVersion2 = (handler2 != null) ? handler2.getVersion() : "";
         String gravityUpdate = (handler != null) ? handler.getGravityLastUpdate() : "";
 
         String finalApiVersion = apiVersion == null ? "" : apiVersion;
+        String finalApiVersion2 = apiVersion2 == null ? "" : apiVersion2;
         String finalGravityUpdate = gravityUpdate == null ? "" : gravityUpdate;
+
+        // Determine platform label for the title
+        final DnsBlockerConfig cfg1 = this.configDNS1;
+        final DnsBlockerConfig cfg2 = this.configDNS2;
+        boolean hasHandler1 = handler != null && cfg1 != null && cfg1.hasValidAddress();
+        boolean hasHandler2 = handler2 != null && cfg2 != null && cfg2.hasValidAddress();
+
+        String platformLabel;
+        String versionDisplay;
+        if (hasHandler1 && hasHandler2) {
+            // Both DNS blockers configured
+            if (cfg1.getPlatform() == cfg2.getPlatform()) {
+                // Same platform - show platform name
+                platformLabel = cfg1.getPlatform().getDisplayName();
+                // Check if versions are different
+                boolean v1Empty = finalApiVersion.isBlank();
+                boolean v2Empty = finalApiVersion2.isBlank();
+                if (v1Empty && v2Empty) {
+                    versionDisplay = "";
+                } else if (v1Empty) {
+                    versionDisplay = finalApiVersion2;
+                } else if (v2Empty) {
+                    versionDisplay = finalApiVersion;
+                } else if (finalApiVersion.equals(finalApiVersion2)) {
+                    // Same version - show just one
+                    versionDisplay = finalApiVersion;
+                } else {
+                    // Different versions - show both
+                    versionDisplay = finalApiVersion + " / " + finalApiVersion2;
+                }
+            } else {
+                // Different platforms - show "Mixed"
+                platformLabel = "Mixed";
+                versionDisplay = "";
+            }
+        } else if (hasHandler1) {
+            // Only DNS1 configured
+            platformLabel = cfg1.getPlatform().getDisplayName();
+            versionDisplay = finalApiVersion;
+        } else if (hasHandler2) {
+            // Only DNS2 configured
+            platformLabel = cfg2.getPlatform().getDisplayName();
+            versionDisplay = finalApiVersion2;
+        } else {
+            // No DNS configured
+            platformLabel = "DNS Blocker";
+            versionDisplay = "";
+        }
+
+        final String finalPlatformLabel = platformLabel;
+        final String finalVersionDisplay = versionDisplay;
 
         boolean hasAnyStats = (statsJson != null && !statsJson.isBlank())
                 || (statsJson2 != null && !statsJson2.isBlank());
@@ -698,9 +751,9 @@ public class WidgetController implements Initializable {
                 return;
             }
 
-            var apiTitle = finalApiVersion.isBlank()
-                    ? "API Version: N/A"
-                    : "API Version: " + finalApiVersion;
+            var apiTitle = finalVersionDisplay.isBlank()
+                    ? finalPlatformLabel + " Version: N/A"
+                    : finalPlatformLabel + " Version: " + finalVersionDisplay;
             var gravityLabel = finalGravityUpdate.isBlank()
                     ? "Gravity Last Update: N/A"
                     : finalGravityUpdate;
