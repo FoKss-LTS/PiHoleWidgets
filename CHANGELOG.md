@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [unversioned]
+
+### Added
+
+- **Modernized Scheduler (Virtual Threads)**:
+  - Replaced the legacy periodic refresh with a centralized scheduler utilizing **Java 25 Virtual Threads**.
+  - Improved application responsiveness and reduced overhead by offloading I/O and parsing tasks to a virtual-thread-per-task executor.
+  - Implemented single-flight guards to prevent overlapping refresh tasks on slow networks.
+- **Interactive LED Toggle**:
+  - Added click feedback and animation for the LED status circle.
+  - Clicking the LED now provides immediate visual feedback when toggling DNS blocking status.
+- **Advanced Host Parsing**:
+  - The configuration UI now supports smarter host input: allows pasting full URLs (http/https), host:port combinations, and automatically strips paths/queries.
+- **Improved Top X Visuals**:
+  - Refined the "Top X Blocked" domains tile with better ranking icons and layout.
+
+### Fixed
+
+- **Gradle Deprecation Warnings**: Resolved `Task.project` invocation warnings in the build configuration.
+- **API Versioning**: Standardized version display for AdGuard Home and Pi-hole across different API versions.
 
 ## [2.5.0] - 2026-01-01
 
@@ -22,7 +42,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - LED status shows MIXED (orange) state when one blocker is enabled and the other disabled.
   - DNS 2 settings panel added back to the configuration UI.
 
-
 - **More Widget customization**
   - Added/standardized the **Widget Settings** controls in the settings UI.
   - You can now configure **Size**, **Layout**, and **Theme** from the UI.
@@ -37,7 +56,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Configuration terminology**: Standardized the configuration field naming to **Password** (Pi-hole uses an *App Password*; AdGuard Home uses *Username/Password*).
 
 - **Bug fixes**
-
 
 ## [2.0.1] - 2025-12-21
 
