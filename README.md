@@ -101,7 +101,7 @@ All donations are welcome and any amount of money will help me to maintain this 
 - Platform-specific build tools (see [DISTRIBUTION.md](DISTRIBUTION.md) for details).
 
 ### Configuration
-The widget automatically sets its configuration to the default pi-hole local address if that doesn't work, open the configuration interface by right clicking on the widget then click on Settings.
+The widget automatically sets its configuration to the default pi-hole local address (`pi.hole`) if that doesn't work, open the configuration interface by right clicking on the widget then click on Settings.
 
 ![settings_rightclick.png](Readme_imgs/settings/settings_rightclick.png)
 
